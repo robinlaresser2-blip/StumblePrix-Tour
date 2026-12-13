@@ -1297,7 +1297,7 @@ export class TournamentBot {
     label: string
   ): Promise<boolean> {
     try {
-      await interaction.deferReply({ ephemeral: true });
+      await interaction.deferReply({ ephemeral: false });
       return true;
     } catch (error) {
       console.error(`${label} defer failed:`, error);
