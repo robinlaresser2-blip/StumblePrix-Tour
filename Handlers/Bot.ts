@@ -1007,7 +1007,7 @@ export class TournamentBot {
     interaction: any
   ): Promise<void> {
     try {
-      await interaction.deferReply({ ephemeral: true });
+      await interaction.deferReply({ ephemeral: false });
 
       const lines = SpecialEmotesNames.map((name) => {
         const id = Emotes[name];
