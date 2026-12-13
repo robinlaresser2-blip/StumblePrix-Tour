@@ -751,7 +751,7 @@ export class TournamentBot {
         await this.handleAlterTorneio(interaction, "add");
         break;
 
-      case "removertorneio":
+          case "removertorneio":
         await this.handleAlterTorneio(interaction, "remove");
         break;
     }
@@ -765,15 +765,14 @@ export class TournamentBot {
 
     if (!member) return false;
 
-    if (Array.isArray(member.roles)) {
-      return member.roles.includes(roleId);
-    }
+    const roles = member.roles;
 
-discord
+    if (Array.isArray(roles)) {
+      return roles.includes(roleId);
+    }
 
     return roles?.cache?.has(roleId) ?? false;
   }
-
   private static parseEmotes(emotesInput: string): number[] {
     return emotesInput
       .split(",")
